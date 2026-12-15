@@ -16,7 +16,8 @@ import {
   signInWithCredential,
   signInWithPopup,
 } from 'firebase/auth';
-import { app, auth } from '../config/firebase';
+import { httpsCallable } from 'firebase/functions';
+import { app, auth, firebaseConfig, functions } from '../config/firebase';
 
 // Complete the auth session for web browser
 WebBrowser.maybeCompleteAuthSession();
@@ -28,14 +29,16 @@ const SESSION_KEY = 'goalx-firebase-session';
 
 // OAuth Client IDs from environment
 const GOOGLE_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID || '';
-const GITHUB_CLIENT_ID = process.env.EXPO_PUBLIC_GITHUB_CLIENT_ID || '';
-const GITHUB_TOKEN_EXCHANGE_URL = process.env.EXPO_PUBLIC_GITHUB_TOKEN_EXCHANGE_URL || '';
+const GITHUB_MOBILE_CLIENT_ID = process.env.EXPO_PUBLIC_GITHUB_MOBILE_CLIENT_ID || '';
+const firebaseHostingOrigin = firebaseConfig.authDomain
+  ? `https://${firebaseConfig.authDomain}`
+  : '';
 const GOOGLE_REDIRECT_URI =
   process.env.EXPO_PUBLIC_GOOGLE_REDIRECT_URI ||
-  AuthSession.makeRedirectUri({ scheme: 'goalx', path: 'oauth/google' });
+  (firebaseHostingOrigin ? `${firebaseHostingOrigin}/oauth/google.html` : '');
 const GITHUB_REDIRECT_URI =
   process.env.EXPO_PUBLIC_GITHUB_REDIRECT_URI ||
-  AuthSession.makeRedirectUri({ scheme: 'goalx', path: 'oauth/github' });
+  (firebaseHostingOrigin ? `${firebaseHostingOrigin}/oauth/github.html` : '');
 
 export type FirebaseSession = {
   localId: string;
@@ -131,6 +134,13 @@ async function signInWithGoogleWeb(): Promise<FirebaseSession> {
 
 // Sign in with Google - Mobile version using expo-auth-session
 async function signInWithGoogleMobile(): Promise<FirebaseSession> {
+  if (!GOOGLE_CLIENT_ID) {
+    throw new Error('Le client ID Google est manquant dans la configuration.');
+  }
+  if (!GOOGLE_REDIRECT_URI) {
+    throw new Error('Configurez le domaine Firebase Auth et son callback Google avant la connexion.');
+  }
+
   const redirectUri = GOOGLE_REDIRECT_URI;
 
   const config = {
@@ -143,29 +153,26 @@ async function signInWithGoogleMobile(): Promise<FirebaseSession> {
 
   const discovery = {
     authorizationEndpoint: 'https://accounts.google.com/o/oauth2/v2/auth',
-    tokenEndpoint: 'https://oauth2.googleapis.com/token',
   };
 
   const authRequest = new AuthSession.AuthRequest(config);
   const result = await authRequest.promptAsync(discovery);
 
   if (result.type === 'success' && result.params.code) {
-    const tokenResult = await AuthSession.exchangeCodeAsync(
-      {
-        clientId: GOOGLE_CLIENT_ID,
-        code: result.params.code,
-        redirectUri,
-        extraParams: {
-          code_verifier: authRequest.codeVerifier || '',
-        },
-      },
-      discovery
-    );
+    const exchangeCode = httpsCallable<
+      { code: string; redirectUri: string; codeVerifier: string },
+      { id_token: string; access_token?: string }
+    >(functions, 'exchangeGoogleOAuthCode');
+    const { data: tokenResult } = await exchangeCode({
+      code: result.params.code,
+      redirectUri,
+      codeVerifier: authRequest.codeVerifier || '',
+    });
 
-    if (tokenResult.idToken) {
+    if (tokenResult.id_token) {
       const credential = GoogleAuthProvider.credential(
-        tokenResult.idToken,
-        tokenResult.accessToken
+        tokenResult.id_token,
+        tokenResult.access_token
       );
       const userCredential = await signInWithCredential(auth, credential);
       return saveSession(userCredential.user, await userCredential.user.getIdToken());
@@ -195,7 +202,7 @@ export async function signInWithGoogle(): Promise<FirebaseSession> {
     return await signInWithGoogleMobile();
   } catch (error: any) {
     console.error('Google sign-in error:', error);
-    if (error.code) {
+    if (typeof error.code === 'string' && error.code.startsWith('auth/')) {
       throw new Error(getFriendlyError(error.code));
     }
     throw error;
@@ -214,18 +221,17 @@ async function signInWithGitHubWeb(): Promise<FirebaseSession> {
 
 // Sign in with GitHub - Mobile version using expo-auth-session
 async function signInWithGitHubMobile(): Promise<FirebaseSession> {
-  if (!GITHUB_CLIENT_ID) {
-    throw new Error('Le client ID GitHub est manquant dans la configuration.');
+  if (!GITHUB_MOBILE_CLIENT_ID) {
+    throw new Error('Le client ID GitHub mobile est manquant dans la configuration.');
+  }
+  if (!GITHUB_REDIRECT_URI) {
+    throw new Error('Configurez le domaine Firebase Auth et son callback GitHub avant la connexion.');
   }
 
   const redirectUri = GITHUB_REDIRECT_URI;
 
-  if (!GITHUB_TOKEN_EXCHANGE_URL) {
-    throw new Error('La connexion GitHub sur mobile nécessite une URL de serveur OAuth configurée.');
-  }
-
   const config = {
-    clientId: GITHUB_CLIENT_ID,
+    clientId: GITHUB_MOBILE_CLIENT_ID,
     scopes: ['read:user', 'user:email'],
     redirectUri,
     responseType: AuthSession.ResponseType.Code,
@@ -234,35 +240,21 @@ async function signInWithGitHubMobile(): Promise<FirebaseSession> {
 
   const discovery = {
     authorizationEndpoint: 'https://github.com/login/oauth/authorize',
-    tokenEndpoint: 'https://github.com/login/oauth/access_token',
   };
 
   const authRequest = new AuthSession.AuthRequest(config);
   const result = await authRequest.promptAsync(discovery);
 
   if (result.type === 'success' && result.params.code) {
-    const tokenResponse = await fetch(GITHUB_TOKEN_EXCHANGE_URL, {
-      method: 'POST',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        code: result.params.code,
-        redirectUri,
-        codeVerifier: authRequest.codeVerifier || '',
-      }),
+    const exchangeCode = httpsCallable<
+      { code: string; redirectUri: string; codeVerifier: string },
+      { access_token: string }
+    >(functions, 'exchangeGitHubOAuthCode');
+    const { data: tokenData } = await exchangeCode({
+      code: result.params.code,
+      redirectUri,
+      codeVerifier: authRequest.codeVerifier || '',
     });
-
-    const tokenData = await tokenResponse.json() as {
-      access_token?: string;
-      error?: string;
-      error_description?: string;
-    };
-
-    if (!tokenResponse.ok || tokenData.error) {
-      throw new Error(tokenData.error_description || tokenData.error || 'Échec de l’échange du code GitHub.');
-    }
 
     if (!tokenData.access_token) {
       throw new Error('Impossible d\'obtenir le token d\'accès GitHub.');
@@ -295,7 +287,7 @@ export async function signInWithGitHub(): Promise<FirebaseSession> {
     return await signInWithGitHubMobile();
   } catch (error: any) {
     console.error('GitHub sign-in error:', error);
-    if (error.code) {
+    if (typeof error.code === 'string' && error.code.startsWith('auth/')) {
       throw new Error(getFriendlyError(error.code));
     }
     throw error;
