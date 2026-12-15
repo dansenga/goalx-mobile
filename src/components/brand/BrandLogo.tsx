@@ -5,8 +5,8 @@ import { colors } from '../../theme';
 import { createThemedStyles, type ThemedStyleSheet } from '../../theme/dynamicStyles';
 import { fontFamilies } from '../../theme/typography';
 
-const brandBlue = '#3B82F6';
-const brandSky = '#60A5FA';
+const brandViolet = '#8B5CF6';
+const brandCyan = '#22D3EE';
 
 /** A focused target and an ascending path form the GoalX mark. */
 export function GoalXMark({ size = 42 }: { size?: number }) {
@@ -25,14 +25,14 @@ export function GoalXMark({ size = 42 }: { size?: number }) {
       <Path
         d="M35.4 13.1a16.5 16.5 0 1 0 3.9 22.7"
         fill="none"
-        stroke={brandSky}
+        stroke={brandCyan}
         strokeWidth="2.6"
         strokeLinecap="round"
       />
       <Path
         d="m13.7 29.4 7.2 7.2 14.9-17m-8.4 0h8.4V28"
         fill="none"
-        stroke={brandBlue}
+        stroke={brandViolet}
         strokeWidth="3.1"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -57,5 +57,5 @@ export default function BrandLogo({ size = 42, wordmark = true }: { size?: numbe
 const styles = createThemedStyles(() => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   wordmark: { color: colors.text.primary, letterSpacing: 2.2, fontFamily: fontFamilies.bold },
-  x: { color: brandBlue },
+  x: { color: brandCyan },
 } satisfies ThemedStyleSheet));
