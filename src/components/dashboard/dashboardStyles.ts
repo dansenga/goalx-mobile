@@ -1,5 +1,5 @@
 import { createThemedStyles, type ThemedStyleSheet } from '../../theme/dynamicStyles';
-import { colors, spacing, borderRadius, shadows, duration } from '../../theme';
+import { colors, spacing, borderRadius, shadows } from '../../theme';
 import { fontFamilies, tabularNums } from '../../theme/typography';
 
 export const styles = createThemedStyles(() => ({
@@ -32,7 +32,7 @@ export const styles = createThemedStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
-    borderColor: colors.accent.soft,
+    borderColor: 'rgba(59, 130, 246, 0.24)',
     overflow: 'hidden',
   },
   avatarImage: {
@@ -78,6 +78,9 @@ export const styles = createThemedStyles(() => ({
 
   // Date
   dateContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
     marginBottom: spacing.lg,
   },
   dateText: {
@@ -85,6 +88,7 @@ export const styles = createThemedStyles(() => ({
     fontFamily: fontFamilies.regular,
     color: colors.text.secondary,
     textTransform: 'capitalize',
+    letterSpacing: 0.15,
   },
 
   // Hero Card
@@ -96,6 +100,8 @@ export const styles = createThemedStyles(() => ({
     padding: spacing.lg,
     position: 'relative',
     overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: 'rgba(147, 197, 253, 0.2)',
     ...shadows.elevated,
   },
   heroDecorCircle1: {
@@ -121,6 +127,11 @@ export const styles = createThemedStyles(() => ({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: spacing.sm,
+  },
+  heroLevelWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
   },
   levelBadge: {
     backgroundColor: 'rgba(255,255,255,0.2)',
@@ -157,7 +168,13 @@ export const styles = createThemedStyles(() => ({
     fontSize: 26,
     fontFamily: fontFamilies.bold,
     color: '#fff',
-    marginBottom: spacing.lg,
+    marginBottom: spacing.xs,
+  },
+  heroSubtitle: {
+    fontSize: 13,
+    fontFamily: fontFamilies.regular,
+    color: 'rgba(255,255,255,0.76)',
+    marginBottom: spacing.md,
   },
   heroProgressSection: {
     flexDirection: 'row',
@@ -217,7 +234,7 @@ export const styles = createThemedStyles(() => ({
     color: colors.text.primary,
   },
   progressStats: {
-    backgroundColor: colors.accent.soft,
+    backgroundColor: 'rgba(59, 130, 246, 0.16)',
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: borderRadius.full,
@@ -225,7 +242,7 @@ export const styles = createThemedStyles(() => ({
   progressStatsText: {
     fontSize: 12,
     fontFamily: fontFamilies.semiBold,
-    color: colors.accent.primary,
+    color: '#93C5FD',
   },
   dailyProgressCard: {
     flexDirection: 'row',
@@ -309,7 +326,7 @@ export const styles = createThemedStyles(() => ({
   seeAllText: {
     fontSize: 14,
     fontFamily: fontFamilies.semiBold,
-    color: colors.accent.primary,
+    color: '#60A5FA',
   },
 
   // Tasks
@@ -324,6 +341,7 @@ export const styles = createThemedStyles(() => ({
     padding: spacing.md,
     borderWidth: 1,
     borderColor: colors.surface.border,
+    minHeight: 68,
     ...shadows.soft,
   },
   taskPriorityIndicator: {
@@ -373,7 +391,7 @@ export const styles = createThemedStyles(() => ({
     gap: spacing.sm,
   },
   habitCard: {
-    width: 100,
+    width: 116,
     backgroundColor: colors.bg.card,
     borderRadius: borderRadius.xl,
     padding: spacing.md,
@@ -381,6 +399,7 @@ export const styles = createThemedStyles(() => ({
     borderWidth: 1,
     borderColor: colors.surface.border,
     marginRight: spacing.sm,
+    minHeight: 126,
     ...shadows.soft,
   },
   habitCardCompleted: {
@@ -404,6 +423,45 @@ export const styles = createThemedStyles(() => ({
     fontSize: 11,
     fontFamily: fontFamilies.regular,
     color: colors.text.muted,
+  },
+
+  emptyActionCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 76,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: borderRadius.lg,
+    backgroundColor: colors.bg.card,
+    borderWidth: 1,
+    borderColor: colors.surface.border,
+    ...shadows.soft,
+  },
+  emptyActionIcon: {
+    width: 40,
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: spacing.sm + 2,
+    borderRadius: 14,
+    backgroundColor: 'rgba(59, 130, 246, 0.14)',
+  },
+  emptyHabitIcon: {
+    backgroundColor: 'rgba(96, 165, 250, 0.13)',
+  },
+  emptyActionCopy: {
+    flex: 1,
+  },
+  emptyActionTitle: {
+    color: colors.text.primary,
+    fontSize: 14,
+    fontFamily: fontFamilies.semiBold,
+  },
+  emptyActionSubtitle: {
+    color: colors.text.muted,
+    fontSize: 12,
+    marginTop: 3,
+    fontFamily: fontFamilies.regular,
   },
 
   bottomSpacing: {

@@ -2,6 +2,13 @@ import React, { createContext, useContext, useMemo } from 'react';
 import type { AppLanguage } from '../store/useAppStore';
 
 const fr: Record<string, string> = {
+  'LEVEL': 'NIVEAU',
+  'One good decision at a time.': 'Une bonne décision après l’autre.',
+  'Ready when you are': 'À vous de jouer', 'Start with one small win.': 'Commencez par une petite victoire.',
+  'Set your first priority': 'Définissez votre première priorité',
+  'A small task is a strong start.': 'Une petite tâche, un bon départ.',
+  'Build a habit that sticks': 'Créez une habitude durable',
+  'Make your next good choice repeatable.': 'Répétez vos bons choix chaque jour.',
   'Test without authentication': 'Tester sans authentification', 'Local test session': 'Session de test locale', 'Test mode · no authentication': 'Mode test · sans authentification',
   'Good morning': 'Bonjour', 'Good afternoon': 'Bon après-midi', 'Good evening': 'Bonsoir',
   'YOUR JOURNEY': 'VOTRE PARCOURS', 'TOTAL XP': 'XP AU TOTAL', 'YOUR PROFILE': 'VOTRE PROFIL',
