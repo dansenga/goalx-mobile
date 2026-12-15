@@ -2,7 +2,6 @@ import React, { createContext, useContext, useMemo } from 'react';
 import type { AppLanguage } from '../store/useAppStore';
 
 const fr: Record<string, string> = {
-  'Test without authentication': 'Tester sans authentification', 'Local test session': 'Session de test locale', 'Test mode · no authentication': 'Mode test · sans authentification',
   'Good morning': 'Bonjour', 'Good afternoon': 'Bon après-midi', 'Good evening': 'Bonsoir',
   'YOUR JOURNEY': 'VOTRE PARCOURS', 'TOTAL XP': 'XP AU TOTAL', 'YOUR PROFILE': 'VOTRE PROFIL',
   'YOUR GOALX SPACE': 'VOTRE ESPACE GOALX', 'Your momentum': 'Votre élan', 'Small wins add up every day': 'Chaque petit progrès compte',

@@ -371,9 +371,9 @@ export default function ProfileScreen() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.resetTitle} numberOfLines={1}>
-              {session.isTestMode ? t('Local test session') : session.email}
+              {session.email}
             </Text>
-            <Text style={styles.resetDescription}>{t(session.isTestMode ? 'Test mode · no authentication' : 'Connected GoalX account')}</Text>
+            <Text style={styles.resetDescription}>{t('Connected GoalX account')}</Text>
           </View>
           <Pressable
             onPress={() =>
