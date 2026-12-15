@@ -52,9 +52,10 @@ export default function DashboardScreen() {
   const habitsCompleted = habits.filter((habit) =>
     habit.completions.some((item) => item.date === date)
   ).length;
+  const actionCount = completedToday + habitsCompleted;
 
   const dailyProgress = habits.length > 0
-    ? (completedToday + habitsCompleted) / (habits.length + Math.max(1, todayTasks.length))
+    ? actionCount / (habits.length + Math.max(1, todayTasks.length))
     : Math.min(1, completedToday / Math.max(1, todayTasks.length));
 
   const onRefresh = React.useCallback(async () => {
