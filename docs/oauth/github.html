@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'" />
+    <title>Retour vers GoalX</title>
+    <style>
+      :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0a0a0f; color: #f4f4f5; }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; }
+      main { max-width: 26rem; padding: 2rem; text-align: center; }
+      a { color: #a78bfa; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Retour vers GoalX</h1>
+      <p id="status">Connexion terminée. Retour à l’application…</p>
+      <a id="continue" hidden>Continuer vers GoalX</a>
+    </main>
+    <script>
+      const target = new URL('goalx://oauth/github');
+      const params = new URLSearchParams(window.location.search);
+      for (const [key, value] of params) target.searchParams.append(key, value);
+
+      const link = document.getElementById('continue');
+      link.href = target.toString();
+      link.hidden = false;
+      window.location.replace(target.toString());
+    </script>
+  </body>
+</html>

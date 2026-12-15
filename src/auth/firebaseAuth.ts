@@ -30,6 +30,12 @@ const SESSION_KEY = 'goalx-firebase-session';
 const GOOGLE_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID || '';
 const GITHUB_CLIENT_ID = process.env.EXPO_PUBLIC_GITHUB_CLIENT_ID || '';
 const GITHUB_TOKEN_EXCHANGE_URL = process.env.EXPO_PUBLIC_GITHUB_TOKEN_EXCHANGE_URL || '';
+const GOOGLE_REDIRECT_URI =
+  process.env.EXPO_PUBLIC_GOOGLE_REDIRECT_URI ||
+  AuthSession.makeRedirectUri({ scheme: 'goalx', path: 'oauth/google' });
+const GITHUB_REDIRECT_URI =
+  process.env.EXPO_PUBLIC_GITHUB_REDIRECT_URI ||
+  AuthSession.makeRedirectUri({ scheme: 'goalx', path: 'oauth/github' });
 
 export type FirebaseSession = {
   localId: string;
@@ -125,10 +131,7 @@ async function signInWithGoogleWeb(): Promise<FirebaseSession> {
 
 // Sign in with Google - Mobile version using expo-auth-session
 async function signInWithGoogleMobile(): Promise<FirebaseSession> {
-  const redirectUri = AuthSession.makeRedirectUri({
-    scheme: 'goalx',
-    path: 'oauth/google',
-  });
+  const redirectUri = GOOGLE_REDIRECT_URI;
 
   const config = {
     clientId: GOOGLE_CLIENT_ID,
@@ -215,10 +218,7 @@ async function signInWithGitHubMobile(): Promise<FirebaseSession> {
     throw new Error('Le client ID GitHub est manquant dans la configuration.');
   }
 
-  const redirectUri = AuthSession.makeRedirectUri({
-    scheme: 'goalx',
-    path: 'oauth/github',
-  });
+  const redirectUri = GITHUB_REDIRECT_URI;
 
   if (!GITHUB_TOKEN_EXCHANGE_URL) {
     throw new Error('La connexion GitHub sur mobile nécessite une URL de serveur OAuth configurée.');
