@@ -16,7 +16,7 @@ Utilisez `npm run android`, `npm run ios` ou `npm run web` pour cibler une plate
 
 Renseignez les variables Firebase et les identifiants OAuth publics dans `.env`. `.env` est ignoré par Git. N’ajoutez jamais de secret dans une variable `EXPO_PUBLIC_*` : Expo l’intègre au bundle client.
 
-La connexion GitHub sur le web utilise Firebase Auth. Les builds natifs peuvent utiliser les pages callback statiques dans `docs/oauth/` (une fois GitHub Pages activé) ; elles renvoient le code à l’application via le scheme `goalx`. L’échange du code GitHub nécessite un endpoint serveur (`EXPO_PUBLIC_GITHUB_TOKEN_EXCHANGE_URL`) qui conserve le secret côté serveur. Il reçoit `{ code, redirectUri, codeVerifier }` et répond avec `{ access_token }`.
+Le web utilise les fenêtres de connexion Firebase Auth. Les builds natifs utilisent les callbacks dans `docs/oauth/` et des fonctions Firebase pour échanger les codes OAuth ; les secrets Google et GitHub restent côté serveur. L’authentification OAuth native nécessite un development build Expo, pas Expo Go.
 
 ## Organisation du code
 
