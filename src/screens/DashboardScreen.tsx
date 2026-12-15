@@ -12,11 +12,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
+import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { format } from 'date-fns';
 import { enUS, fr } from 'date-fns/locale';
-import { colors } from '../theme';
 import { styles } from '../components/dashboard/dashboardStyles';
+import BrandLogo from '../components/brand/BrandLogo';
 import { HabitCard, ProgressRing, StatCard, TaskItem } from '../components/dashboard/DashboardPrimitives';
 import { useAppStore } from '../store/useAppStore';
 import { getLevelInfo } from '../data/levels';
@@ -76,8 +77,8 @@ export default function DashboardScreen() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor={colors.accent.primary}
-            colors={[colors.accent.primary]}
+            tintColor="#3B82F6"
+            colors={['#3B82F6']}
           />
         }
       >
@@ -107,6 +108,7 @@ export default function DashboardScreen() {
 
         {/* Date Badge */}
         <Animated.View entering={FadeInDown.duration(400).delay(100)} style={styles.dateContainer}>
+          <Feather name="calendar" size={14} color="#60A5FA" />
           <Text style={styles.dateText}>
             {format(new Date(), 'EEEE d MMMM', {
               locale: language === 'fr' ? fr : enUS,
@@ -117,7 +119,7 @@ export default function DashboardScreen() {
         {/* Main Hero Card */}
         <Animated.View entering={FadeInDown.duration(500).delay(150)} style={styles.heroContainer}>
           <LinearGradient
-            colors={colors.gradient.primary as [string, string]}
+            colors={['#10294B', '#1D4ED8'] as const}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.heroCard}
@@ -127,9 +129,12 @@ export default function DashboardScreen() {
             <View style={styles.heroDecorCircle2} />
 
             <View style={styles.heroTopSection}>
-              <View style={styles.levelBadge}>
-                <Text style={styles.levelLabel}>LEVEL</Text>
-                <Text style={styles.levelNumber}>{levelInfo.level}</Text>
+              <View style={styles.heroLevelWrap}>
+                <BrandLogo size={28} wordmark={false} />
+                <View style={styles.levelBadge}>
+                  <Text style={styles.levelLabel}>LEVEL</Text>
+                  <Text style={styles.levelNumber}>{levelInfo.level}</Text>
+                </View>
               </View>
               {streakMultiplier > 1 && (
                 <View style={styles.multiplierBadge}>
@@ -139,6 +144,7 @@ export default function DashboardScreen() {
             </View>
 
             <Text style={styles.heroTitle}>{t(levelInfo.title)}</Text>
+            <Text style={styles.heroSubtitle}>{t('One good decision at a time.')}</Text>
 
             <View style={styles.heroProgressSection}>
               <View style={styles.xpInfo}>
@@ -182,10 +188,14 @@ export default function DashboardScreen() {
             <ProgressRing progress={dailyProgress} size={110} strokeWidth={10} />
             <View style={styles.dailyProgressInfo}>
               <Text style={styles.dailyProgressTitle}>
-                {dailyProgress >= 1 ? t('Complete!') : t('Keep going')}
+                {dailyProgress >= 1 ? t('Complete!') : actionCount === 0 ? t('Ready when you are') : t('Keep going')}
               </Text>
               <Text style={styles.dailyProgressSubtitle}>
-                {dailyProgress < 1 ? `${Math.round((1 - dailyProgress) * 100)}% ${t('remaining')}` : t('Great job today!')}
+                {dailyProgress >= 1
+                  ? t('Great job today!')
+                  : actionCount === 0
+                    ? t('Start with one small win.')
+                    : `${Math.round((1 - dailyProgress) * 100)}% ${t('remaining')}`}
               </Text>
             </View>
           </View>
@@ -197,7 +207,7 @@ export default function DashboardScreen() {
             icon="check-square"
             value={completedToday}
             label={t('Tasks')}
-            color={colors.accent.primary}
+            color="#3B82F6"
             onPress={() => navigation.navigate('Tasks')}
             delay={250}
           />
@@ -205,21 +215,21 @@ export default function DashboardScreen() {
             icon="repeat"
             value={`${habitsCompleted}/${habits.length}`}
             label={t('Habits')}
-            color={colors.accent.success}
+            color="#60A5FA"
             onPress={() => navigation.navigate('Habits')}
             delay={300}
           />
         </View>
 
         {/* Today's Focus */}
-        {todayTasks.length > 0 && (
-          <View style={styles.section}>
-            <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>{t("Today's focus")}</Text>
-              <Pressable onPress={() => navigation.navigate('Tasks')}>
-                <Text style={styles.seeAllText}>{t('See all')}</Text>
-              </Pressable>
-            </View>
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>{t("Today's focus")}</Text>
+            <Pressable onPress={() => navigation.navigate('Tasks')}>
+              <Text style={styles.seeAllText}>{t('See all')}</Text>
+            </Pressable>
+          </View>
+          {todayTasks.length > 0 ? (
             <View style={styles.tasksList}>
               {todayTasks.map((task, index) => (
                 <TaskItem
@@ -233,18 +243,29 @@ export default function DashboardScreen() {
                 />
               ))}
             </View>
-          </View>
-        )}
+          ) : (
+            <Pressable style={styles.emptyActionCard} onPress={() => navigation.navigate('Tasks')}>
+              <View style={styles.emptyActionIcon}>
+                <Feather name="plus" size={18} color="#60A5FA" />
+              </View>
+              <View style={styles.emptyActionCopy}>
+                <Text style={styles.emptyActionTitle}>{t('Set your first priority')}</Text>
+                <Text style={styles.emptyActionSubtitle}>{t('A small task is a strong start.')}</Text>
+              </View>
+              <Feather name="arrow-up-right" size={16} color="#60A5FA" />
+            </Pressable>
+          )}
+        </View>
 
         {/* Habits Section */}
-        {habits.length > 0 && (
-          <View style={styles.section}>
-            <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>{t('Habits')}</Text>
-              <Pressable onPress={() => navigation.navigate('Habits')}>
-                <Text style={styles.seeAllText}>{t('See all')}</Text>
-              </Pressable>
-            </View>
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>{t('Habits')}</Text>
+            <Pressable onPress={() => navigation.navigate('Habits')}>
+              <Text style={styles.seeAllText}>{t('See all')}</Text>
+            </Pressable>
+          </View>
+          {habits.length > 0 ? (
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -266,8 +287,19 @@ export default function DashboardScreen() {
                 );
               })}
             </ScrollView>
-          </View>
-        )}
+          ) : (
+            <Pressable style={styles.emptyActionCard} onPress={() => navigation.navigate('Habits')}>
+              <View style={[styles.emptyActionIcon, styles.emptyHabitIcon]}>
+                <Feather name="repeat" size={17} color="#60A5FA" />
+              </View>
+              <View style={styles.emptyActionCopy}>
+                <Text style={styles.emptyActionTitle}>{t('Build a habit that sticks')}</Text>
+                <Text style={styles.emptyActionSubtitle}>{t('Make your next good choice repeatable.')}</Text>
+              </View>
+              <Feather name="arrow-up-right" size={16} color="#60A5FA" />
+            </Pressable>
+          )}
+        </View>
 
         <View style={styles.bottomSpacing} />
       </ScrollView>
