@@ -37,15 +37,15 @@ interface DynamicMenuItem {
 
 const MENU_ITEMS: DynamicMenuItem[] = [
   { name: 'Goals', label: 'Goals', icon: 'target', getColor: () => colors.accent.primary, description: 'Track your objectives' },
-  { name: 'Projects', label: 'Projects', icon: 'folder', getColor: () => colors.accent.info, description: 'Move big ideas forward' },
-  { name: 'Skills', label: 'Skills', icon: 'trending-up', getColor: () => colors.accent.warning, description: 'Level up your abilities' },
+  { name: 'Projects', label: 'Projects', icon: 'folder', getColor: () => colors.accent.secondary, description: 'Move big ideas forward' },
+  { name: 'Skills', label: 'Skills', icon: 'trending-up', getColor: () => colors.accent.info, description: 'Level up your abilities' },
   { name: 'Calendar', label: 'Calendar', icon: 'calendar', getColor: () => colors.category.social, description: 'Plan your schedule' },
-  { name: 'Finances', label: 'Finances', icon: 'dollar-sign', getColor: () => colors.accent.success, description: 'Keep money in view' },
-  { name: 'Health', label: 'Health', icon: 'heart', getColor: () => colors.accent.danger, description: 'Care for your wellbeing' },
+  { name: 'Finances', label: 'Finances', icon: 'dollar-sign', getColor: () => colors.category.finance, description: 'Keep money in view' },
+  { name: 'Health', label: 'Health', icon: 'heart', getColor: () => colors.category.health, description: 'Care for your wellbeing' },
   { name: 'Reading', label: 'Reading', icon: 'book-open', getColor: () => colors.category.learning, description: 'Books and progress' },
-  { name: 'Training', label: 'Training', icon: 'award', getColor: () => colors.category.creative, description: 'Courses and certificates' },
+  { name: 'Training', label: 'Training', icon: 'award', getColor: () => colors.accent.secondary, description: 'Courses and certificates' },
   { name: 'Journal', label: 'Journal', icon: 'edit-3', getColor: () => colors.accent.info, description: 'Capture your reflections' },
-  { name: 'Analytics', label: 'Analytics', icon: 'bar-chart-2', getColor: () => '#06B6D4', description: 'See how far you’ve come' },
+  { name: 'Analytics', label: 'Analytics', icon: 'bar-chart-2', getColor: () => colors.accent.secondary, description: 'See how far you’ve come' },
   { name: 'Profile', label: 'Profile', icon: 'user', getColor: () => colors.accent.secondary, description: 'Your story and badges' },
 ];
 

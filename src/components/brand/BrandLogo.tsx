@@ -8,9 +8,9 @@ import { fontFamilies } from '../../theme/typography';
 /** GoalX symbol: a focused target that becomes an upward path. */
 export function GoalXMark({ size = 42 }: { size?: number }) {
   const isLight = getColorScheme() === 'light';
-  const ringBg = isLight ? '#F3F0FF' : '#171526';
-  const ringBorder = isLight ? 'rgba(98, 70, 216, 0.28)' : '#36304f';
-  const innerRing = isLight ? '#8B5CF6' : '#C4B5FD';
+  const ringBg = isLight ? '#EFF6FF' : '#0E1B31';
+  const ringBorder = isLight ? 'rgba(37, 99, 235, 0.28)' : '#244A7D';
+  const innerRing = isLight ? '#2563EB' : '#60A5FA';
 
   return (
     <Svg width={size} height={size} viewBox="0 0 48 48">

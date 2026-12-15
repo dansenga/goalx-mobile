@@ -13,7 +13,7 @@ export function ProgressRing({
   progress,
   size = 100,
   strokeWidth = 8,
-  gradientColors = ['#7C5CFC', '#38BDF8'],
+  gradientColors = ['#2563EB', '#38BDF8'],
 }: {
   progress: number;
   size?: number;

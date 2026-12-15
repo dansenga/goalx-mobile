@@ -43,7 +43,7 @@ const darkShadows: ShadowSet = {
     elevation: 4,
   },
   elevated: {
-    shadowColor: '#7C5CFC',
+    shadowColor: '#3B82F6',
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.2,
     shadowRadius: 18,
@@ -74,7 +74,7 @@ const lightShadows: ShadowSet = {
     elevation: 2,
   },
   elevated: {
-    shadowColor: '#6246D8',
+    shadowColor: '#2563EB',
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.16,
     shadowRadius: 16,

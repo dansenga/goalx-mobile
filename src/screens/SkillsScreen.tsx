@@ -24,14 +24,14 @@ import { modalStyles, styles } from '../components/skills/skillsStyles';
 import { useTranslation } from '../i18n';
 
 const SKILL_COLORS = [
+  '#2563eb',
+  '#3b82f6',
   '#60a5fa',
-  '#7c5cfc',
-  '#2dd49a',
-  '#fbbf24',
-  '#f87171',
-  '#f472b6',
-  '#fb923c',
-  '#22d3ee',
+  '#1d4ed8',
+  '#38bdf8',
+  '#0ea5e9',
+  '#93c5fd',
+  '#7dd3fc',
 ];
 
 const SKILL_ICONS = ['📚', '💻', '🎨', '🧠', '🗣️', '🏋️', '🎸', '📈', '⚡', '🧪'];
