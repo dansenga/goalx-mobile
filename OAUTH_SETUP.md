@@ -8,21 +8,22 @@ Les flux OAuth mobiles utilisent les schemes natifs de GoalX. Expo Go ne permet 
 
 1. Copiez `.env.example` vers `.env` et utilisez les valeurs de **Firebase Console > Project settings > General**.
 2. Gardez `EXPO_PUBLIC_FIREBASE_FUNCTIONS_REGION=us-central1`, sauf si vous déployez les fonctions dans une autre région.
-3. Déployez l’hébergement et les fonctions :
-
-   ```sh
-   firebase deploy --only hosting,functions --project VOTRE_FIREBASE_PROJECT_ID
-   ```
-
-4. Pendant le déploiement, fournissez les client IDs et les deux URI callback demandés. Elles sont de la forme `https://VOTRE_AUTH_DOMAIN/oauth/google.html` et `https://VOTRE_AUTH_DOMAIN/oauth/github.html`. Pour GitHub, utilisez le client ID de l’OAuth App mobile.
-5. Enregistrez les secrets dans Firebase Secret Manager :
+3. Enregistrez les secrets dans Firebase Secret Manager :
 
    ```sh
    firebase functions:secrets:set GOOGLE_CLIENT_SECRET --project VOTRE_FIREBASE_PROJECT_ID
    firebase functions:secrets:set GITHUB_CLIENT_SECRET --project VOTRE_FIREBASE_PROJECT_ID
    ```
 
-   Puis redéployez les fonctions. Les secrets ne vont jamais dans `.env`, dans `EXPO_PUBLIC_*` ou dans l’app.
+   Les secrets ne vont jamais dans `.env`, dans `EXPO_PUBLIC_*` ou dans l’app.
+
+4. Déployez l’hébergement et les fonctions :
+
+   ```sh
+   firebase deploy --only hosting,functions --project VOTRE_FIREBASE_PROJECT_ID
+   ```
+
+   Au premier déploiement, fournissez les client IDs et les URI callback demandés. Les URL doivent être de la forme `https://VOTRE_AUTH_DOMAIN/oauth/google.html` et `https://VOTRE_AUTH_DOMAIN/oauth/github.html`. Pour GitHub, utilisez le client ID de l’OAuth App mobile.
 
 Cloud Functions peut nécessiter le forfait Firebase Blaze et Secret Manager peut entraîner des frais selon l’usage. Les détails de facturation sont dans la [documentation Firebase](https://firebase.google.com/docs/functions/config-env).
 
