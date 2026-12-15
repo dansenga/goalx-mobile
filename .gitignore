@@ -2,11 +2,13 @@
 
 # dependencies
 node_modules/
+.lh/
 
 # Expo
 .expo/
 dist/
 web-build/
+coverage/
 expo-env.d.ts
 
 # Native
@@ -31,6 +33,9 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
+.env.*
+!.env.example
 .env*.local
 
 # typescript
