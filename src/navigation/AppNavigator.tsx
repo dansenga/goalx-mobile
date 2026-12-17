@@ -9,14 +9,29 @@ import BottomTabNavigator from './BottomTabNavigator';
 import OnboardingScreen from '../screens/OnboardingScreen';
 import { restoreSession, signOut, type FirebaseSession } from '../auth/firebaseAuth';
 import { AuthProvider } from '../auth/AuthContext';
+import { useAppStore } from '../store/useAppStore';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function AppNavigator({ colorScheme }: { colorScheme: ColorScheme }) {
   const [session, setSession] = useState<FirebaseSession | null | undefined>(undefined);
 
+  const activateSession = (nextSession: FirebaseSession) => {
+    const name = nextSession.displayName || nextSession.email.split('@')[0] || '';
+    useAppStore.getState().updateUser({ name });
+    setSession(nextSession);
+  };
+
   useEffect(() => {
-    restoreSession().then(setSession).catch(() => setSession(null));
+    restoreSession()
+      .then((restoredSession) => {
+        if (restoredSession) {
+          const name = restoredSession.displayName || restoredSession.email.split('@')[0] || '';
+          useAppStore.getState().updateUser({ name });
+        }
+        setSession(restoredSession);
+      })
+      .catch(() => setSession(null));
   }, []);
 
   return (
@@ -51,8 +66,7 @@ export default function AppNavigator({ colorScheme }: { colorScheme: ColorScheme
         </AuthProvider>
       ) : (
         <OnboardingScreen
-          onAuthenticated={setSession}
-          onTestMode={() => setSession({ localId: 'local-test-session', email: 'Mode test', idToken: '', refreshToken: '', expiresAt: 0, isTestMode: true })}
+          onAuthenticated={activateSession}
         />
       )}
     </NavigationContainer>

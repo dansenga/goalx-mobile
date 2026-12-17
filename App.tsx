@@ -44,11 +44,8 @@ export default function App() {
         if (hasInitialized.current) return;
         hasInitialized.current = true;
 
-        // Let SQLite restore the previous session before seeding defaults.
+        // Restore the local account data before showing the app.
         await waitForStoreHydration();
-        const store = useAppStore.getState();
-        store.seedData();
-        store.updateStreak();
       } catch (e) {
         console.warn(e);
       } finally {

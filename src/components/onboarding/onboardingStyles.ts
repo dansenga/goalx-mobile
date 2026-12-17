@@ -389,19 +389,6 @@ export const styles = createThemedStyles(() => ({
     fontFamily: fontFamilies.bold,
     color: '#fff',
   },
-  testModeBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    paddingVertical: spacing.md,
-    marginTop: spacing.md,
-  },
-  testModeText: {
-    fontSize: 13,
-    fontFamily: fontFamilies.semiBold,
-    color: colors.accent.secondary,
-  },
   legalText: {
     fontSize: 11,
     fontFamily: fontFamilies.regular,

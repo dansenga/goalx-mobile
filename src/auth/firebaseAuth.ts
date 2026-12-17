@@ -48,7 +48,6 @@ export type FirebaseSession = {
   idToken: string;
   refreshToken: string;
   expiresAt: number;
-  isTestMode?: boolean;
 };
 
 // Session management

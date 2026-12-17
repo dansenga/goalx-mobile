@@ -67,12 +67,10 @@ export interface AppState {
   notifications: AppNotification[];
   levelUpInfo: LevelUpInfo | null;
   showXPGain: XPGainInfo | null;
-  isSeeded: boolean;
   themeMode: ThemeMode;
   language: AppLanguage;
 
   // Global Actions
-  seedData: () => void;
   updateUser: (updates: Partial<UserState>) => void;
   addXP: (amount: number, source: string, description: string) => void;
   dismissLevelUp: () => void;
@@ -171,7 +169,6 @@ export const useAppStore = create<AppState>()(
       notifications: [],
       levelUpInfo: null,
       showXPGain: null,
-      isSeeded: false,
       themeMode: 'system',
       language: 'en',
 
@@ -193,6 +190,33 @@ export const useAppStore = create<AppState>()(
       name: 'goalx-storage',
       storage: createJSONStorage(() => sqliteStorage),
       skipHydration: true,
+      version: 1,
+      migrate: (persistedState: any) => {
+        const migratedState = { ...persistedState };
+        delete migratedState.isSeeded;
+        return {
+          ...migratedState,
+          user: initialUserState,
+          goals: [],
+          tasks: [],
+          habits: [],
+          skills: [],
+          projects: [],
+          journalEntries: [],
+          calendarEvents: [],
+          transactions: [],
+          healthEntries: [],
+          books: [],
+          trainings: [],
+          badges: INITIAL_BADGES,
+          xpLog: [],
+          notifications: [],
+          levelUpInfo: null,
+          showXPGain: null,
+          themeMode: 'system' as ThemeMode,
+          language: 'en' as AppLanguage,
+        };
+      },
       partialize: (state) => ({
         ...state,
         levelUpInfo: null,
