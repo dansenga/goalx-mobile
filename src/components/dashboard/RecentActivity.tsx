@@ -10,7 +10,7 @@ const SOURCE_ICONS: Record<string, { icon: string; color: string }> = {
   task: { icon: 'check-square', color: colors.accent.success },
   goal: { icon: 'target', color: colors.accent.primary },
   habit: { icon: 'repeat', color: colors.accent.info },
-  journal: { icon: 'edit-3', color: '#c084fc' },
+  journal: { icon: 'edit-3', color: '#7DD3FC' },
   skill: { icon: 'trending-up', color: colors.accent.warning },
   project: { icon: 'folder', color: colors.accent.secondary },
   login: { icon: 'log-in', color: colors.text.secondary },

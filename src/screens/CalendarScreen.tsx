@@ -24,12 +24,12 @@ function getEventColors(): string[] {
   return [
     colors.accent.primary,
     colors.accent.info,
-    colors.accent.success,
-    colors.accent.warning,
-    colors.accent.danger,
-    '#f472b6',
-    '#fb923c',
-    '#06b6d4',
+    colors.accent.secondary,
+    '#1D4ED8',
+    '#38BDF8',
+    '#93C5FD',
+    '#0EA5E9',
+    '#7DD3FC',
   ];
 }
 
