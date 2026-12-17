@@ -19,7 +19,7 @@ const Tab = createBottomTabNavigator<BottomTabParamList>();
 function TabBarIcon({ name, color, focused }: { name: string; color: string; focused: boolean }) {
   const animatedIconStyle = useAnimatedStyle(() => ({
     transform: [{ scale: withSpring(focused ? 1.08 : 1, { damping: 16, stiffness: 260 }) }],
-  }), [focused]);
+  }));
 
   return (
     <View style={styles.iconWrapper}>

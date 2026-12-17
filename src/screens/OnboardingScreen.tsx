@@ -40,21 +40,21 @@ const ONBOARDING_DATA = [
     icon: '🎯',
     title: 'Définissez vos objectifs',
     subtitle: 'Transformez vos ambitions en actions concrètes',
-    gradient: ['#7C5CFC', '#A78BFA'] as const,
+    gradient: ['#2563EB', '#60A5FA'] as const,
   },
   {
     id: 'progress',
     icon: '📈',
     title: 'Suivez votre progression',
     subtitle: 'Visualisez vos habitudes et célébrez vos victoires',
-    gradient: ['#38BDF8', '#7C5CFC'] as const,
+    gradient: ['#38BDF8', '#2563EB'] as const,
   },
   {
     id: 'grow',
     icon: '🏆',
     title: 'Progressez chaque jour',
     subtitle: 'Gagnez de l\'XP, débloquez des badges, devenez meilleur',
-    gradient: ['#2DD49A', '#38BDF8'] as const,
+    gradient: ['#1D4ED8', '#38BDF8'] as const,
   },
 ];
 
