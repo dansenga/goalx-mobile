@@ -5,11 +5,11 @@ import { colors } from '../../theme';
 import { createThemedStyles, type ThemedStyleSheet } from '../../theme/dynamicStyles';
 import { fontFamilies } from '../../theme/typography';
 
-const brandViolet = '#8B5CF6';
-const brandCyan = '#22D3EE';
-
 /** A focused target and an ascending path form the GoalX mark. */
 export function GoalXMark({ size = 42 }: { size?: number }) {
+  const brandViolet = colors.accent.primary;
+  const brandCyan = colors.accent.info;
+
   return (
     <Svg width={size} height={size} viewBox="0 0 48 48">
       <Rect
@@ -47,7 +47,7 @@ export default function BrandLogo({ size = 42, wordmark = true }: { size?: numbe
       <GoalXMark size={size} />
       {wordmark && (
         <Text style={[styles.wordmark, { fontSize: size * 0.46 }]}>
-          GOAL<Text style={styles.x}>X</Text>
+          GOAL<Text style={{ color: colors.accent.info }}>X</Text>
         </Text>
       )}
     </View>
@@ -57,5 +57,4 @@ export default function BrandLogo({ size = 42, wordmark = true }: { size?: numbe
 const styles = createThemedStyles(() => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   wordmark: { color: colors.text.primary, letterSpacing: 2.2, fontFamily: fontFamilies.bold },
-  x: { color: brandCyan },
 } satisfies ThemedStyleSheet));

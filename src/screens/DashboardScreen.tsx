@@ -8,6 +8,7 @@ import { useNavigation } from '@react-navigation/native';
 import { format } from 'date-fns';
 import { enUS, fr } from 'date-fns/locale';
 import { styles } from '../components/dashboard/dashboardStyles';
+import { colors } from '../theme';
 import BrandLogo from '../components/brand/BrandLogo';
 import { Badge } from '../components/ui/Badge';
 import { FlameIcon } from '../components/ui/FlameIcon';
@@ -16,13 +17,12 @@ import { getLevelInfo } from '../data/levels';
 import { useTranslation } from '../i18n';
 
 const today = () => new Date().toISOString().slice(0, 10);
-const violet = '#8B5CF6';
-const cyan = '#22D3EE';
-const lime = '#A3E635';
-
 export default function DashboardScreen() {
   const navigation = useNavigation<any>();
   const { t, language } = useTranslation();
+  const violet = colors.accent.primary;
+  const cyan = colors.accent.info;
+  const lime = colors.accent.success;
   const user = useAppStore((state) => state.user);
   const goals = useAppStore((state) => state.goals);
   const tasks = useAppStore((state) => state.tasks);
@@ -71,7 +71,7 @@ export default function DashboardScreen() {
           <BrandLogo size={34} />
           <View style={styles.navActions}>
             <Pressable style={styles.iconButton} onPress={() => navigation.navigate('Tasks')} accessibilityLabel={t('Open daily missions')}>
-              <Feather name="bell" size={18} color="#D5DCEE" />
+              <Feather name="bell" size={18} color={colors.text.secondary} />
               {dailyMissions.length > 0 && <View style={styles.notificationDot} />}
             </Pressable>
             <Pressable style={styles.avatar} onPress={openProfile} accessibilityLabel={t('Open your profile')}>
@@ -94,7 +94,7 @@ export default function DashboardScreen() {
           <View style={styles.heroActions}>
             <Pressable style={styles.primaryButton} onPress={openGoals}>
               <Text style={styles.primaryButtonText}>{t('Start your journey')}</Text>
-              <Feather name="arrow-right" size={16} color="#FFFFFF" />
+              <Feather name="arrow-right" size={16} color={colors.text.inverse} />
             </Pressable>
             <Pressable style={styles.secondaryButton} onPress={openMore}>
               <Text style={styles.secondaryButtonText}>{t('Explore features')}</Text>
@@ -178,7 +178,7 @@ export default function DashboardScreen() {
                 }}
               >
                 <View style={[styles.missionCheck, task.completed && styles.missionCheckDone]}>
-                  {task.completed && <Feather name="check" size={13} color="#0B1020" />}
+                  {task.completed && <Feather name="check" size={13} color={colors.text.inverse} />}
                 </View>
                 <View style={styles.missionCopy}>
                   <Text style={[styles.missionTitle, task.completed && styles.missionTitleDone]} numberOfLines={1}>{task.title}</Text>
@@ -260,7 +260,7 @@ export default function DashboardScreen() {
                   <View style={[styles.challengeFill, { width: `${Math.max(0, Math.min(100, goal.progress))}%` }]} />
                 </View>
               </View>
-              <Feather name="chevron-right" size={17} color="#64748B" />
+              <Feather name="chevron-right" size={17} color={colors.text.muted} />
             </Pressable>
           )) : (
             <Pressable style={styles.emptyGoalCard} onPress={openGoals}>
