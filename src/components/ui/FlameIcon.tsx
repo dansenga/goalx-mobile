@@ -9,7 +9,7 @@ import Animated, {
   withTiming,
   withSpring,
 } from 'react-native-reanimated';
-import { Feather } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { colors, spring, duration } from '../../theme';
 
@@ -83,7 +83,7 @@ export const FlameIcon: React.FC<FlameIconProps> = ({
         end={{ x: 0.5, y: 1 }}
         style={styles.gradient}
       >
-        <Feather name="zap" size={size} color={isActive ? '#fff' : colors.text.muted} />
+        <MaterialCommunityIcons name="fire" size={size} color={isActive ? '#fff' : colors.text.muted} />
       </LinearGradient>
     </Animated.View>
   );
