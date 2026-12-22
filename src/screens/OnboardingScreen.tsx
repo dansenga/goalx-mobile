@@ -79,10 +79,8 @@ function DotIndicator({ index, total }: { index: number; total: number }) {
 
 export default function OnboardingScreen({
   onAuthenticated,
-  onTestMode,
 }: {
   onAuthenticated: (session: FirebaseSession) => void;
-  onTestMode: () => void;
 }) {
   const { t } = useTranslation();
   const scrollViewRef = useRef<any>(null);
@@ -512,14 +510,6 @@ export default function OnboardingScreen({
               </LinearGradient>
             </Pressable>
           </Animated.View>
-
-          {/* Test Mode */}
-          {__DEV__ && (
-            <Pressable style={styles.testModeBtn} onPress={onTestMode}>
-              <Feather name="play-circle" size={16} color={colors.accent.secondary} />
-              <Text style={styles.testModeText}>{t('Mode test (sans auth)')}</Text>
-            </Pressable>
-          )}
 
           {/* Legal */}
           <Text style={styles.legalText}>

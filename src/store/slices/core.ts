@@ -4,25 +4,10 @@ import { initialUserState } from '../initialState';
 import type { AppNotification, Badge, UserState, XPLog } from '../../data/db';
 import { INITIAL_BADGES, checkBadgeCondition } from '../../data/badges';
 import { getLevelFromXP, getTitle } from '../../data/levels';
-import { SEED_GOALS, SEED_HABITS, SEED_PROJECTS, SEED_SKILLS, SEED_TASKS } from '../../data/seeds';
 import { calculateStreak, calculateXPWithStreak, XP_REWARDS } from '../../engine/xp';
 import { generateId } from '../../utils/helpers';
 
-export const createCoreSlice: StateCreator<AppState, [], [], Pick<AppState, 'seedData' | 'setThemeMode' | 'setLanguage' | 'updateUser' | 'addXP' | 'dismissLevelUp' | 'dismissXPGain' | 'updateStreak' | 'resetStore'>> = (set, get, store) => ({
-  seedData: () => {
-    const state = get();
-    if (state.isSeeded) return;
-
-    set({
-      goals: [...SEED_GOALS],
-      tasks: [...SEED_TASKS],
-      habits: [...SEED_HABITS],
-      skills: [...SEED_SKILLS],
-      projects: [...SEED_PROJECTS],
-      isSeeded: true,
-    });
-  },
-
+export const createCoreSlice: StateCreator<AppState, [], [], Pick<AppState, 'setThemeMode' | 'setLanguage' | 'updateUser' | 'addXP' | 'dismissLevelUp' | 'dismissXPGain' | 'updateStreak' | 'resetStore'>> = (set, get) => ({
   setThemeMode: (themeMode) => set({ themeMode }),
   setLanguage: (language) => set({ language }),
 
@@ -177,8 +162,13 @@ export const createCoreSlice: StateCreator<AppState, [], [], Pick<AppState, 'see
 
 
   resetStore: () => {
+    const currentUser = get().user;
     set({
-      user: initialUserState,
+      user: {
+        ...initialUserState,
+        name: currentUser.name,
+        createdAt: currentUser.createdAt,
+      },
       goals: [],
       tasks: [],
       habits: [],
@@ -195,7 +185,6 @@ export const createCoreSlice: StateCreator<AppState, [], [], Pick<AppState, 'see
       notifications: [],
       levelUpInfo: null,
       showXPGain: null,
-      isSeeded: false,
       themeMode: 'system',
       language: 'en',
     });

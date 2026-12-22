@@ -1,9 +1,9 @@
 import type { UserState } from '../data/db';
 
 export const initialUserState: UserState = {
-  name: 'Explorer',
+  name: '',
   avatar: '🧙‍♂️',
-  bio: 'Leveling up every day in GoalX',
+  bio: '',
   level: 1,
   totalXp: 0,
   currentStreak: 0,
